@@ -281,10 +281,10 @@ export const textColumn = <T extends TableRecord>(column: TextColumn<T>): TextCo
   sort: true,
   // custom component
   cell: Text,
-  mapper: (_, __, field) => ({ content: field }),
+  mapper: (_, __, content) => ({ content }),
   ...column,
   props: {
-    v: 'caption',
+    v: 'span',
     size: 'xxs',
     format: column.format,
     placeholder: column.placeholder,

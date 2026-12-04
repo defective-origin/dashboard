@@ -65,29 +65,24 @@ export function Popup(props: PopupProps) {
     p = 'xs', g, open, trigger, arrow, title, content, footer, minWidth, maxHeight = 300, maxWidth, side = 'top',
     disableHover, role = 'tooltip', onOpen, onClose, children, className, ...otherProps
   } = props
-  const toggler = useToggler(open, { onOn: onOpen, onOff: onClose })
   const arrowRef = useRef<SVGSVGElement | null>(null)
+  const toggler = useToggler(open, { onOn: onOpen, onOff: onClose })
 
   const { refs, floatingStyles, context } = useFloating({
     placement: side,
     open: toggler.isOn,
-    onOpenChange: value => {
-      if (value) {
-        toggler.on()
-      } else {
-        toggler.off()
-      }
-    },
-    whileElementsMounted: autoUpdate,
+    onOpenChange: toggler.turn,
+    whileElementsMounted: autoUpdate, // Auto-update on scroll/resize
     middleware: [
-      offset(arrow ? 8 : 0),
-      flip(),
-      shift({ padding: 8 }),
+      offset(arrow ? 8 : 0), // Offset from the element
+      flip(), // Flip if it doesn't fit
+      shift({ padding: 8 }), // Shift laterally to stay within screen boundaries
       // eslint-disable-next-line react-hooks/refs
       arrowUi({ element: arrowRef }),
     ],
   })
 
+  // Setting up interaction triggers (hover, focus, click-outside)
   const hover = useHover(context, {
     enabled: !disableHover,
     move: false,

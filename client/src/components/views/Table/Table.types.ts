@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { arr, obj } from 'tools'
 
-export type TableColumnAlign = 'left' | 'center' | 'right'
+export type TableColumnAlign = 'inherit' | 'left' | 'center' | 'right' | 'justify'
 export type TableOrder = arr.SortOrder
 export type TableRecordKey = string | number
 export type TableRecord = Record<TableRecordKey, unknown>

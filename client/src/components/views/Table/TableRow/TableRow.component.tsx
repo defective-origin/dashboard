@@ -1,5 +1,4 @@
 import React from 'react'
-import MuiTableRow from '@mui/material/TableRow'
 
 // ---| core |---
 import { cn } from 'tools'
@@ -29,9 +28,9 @@ export const TableRow = React.memo(<T extends TableRecord>(props: TableRowProps<
   const { id = 'head', item, th = !item, columns, onSort, className, ...otherProps } = props
 
   return (
-    <MuiTableRow
+    <tr
       id={id as string}
-      className={cn(css.TableRow, { [css.Hover]: !th }, className)}
+      className={cn(css.TableRow, className)}
       tabIndex={-1}
       {...otherProps}
     >
@@ -46,7 +45,7 @@ export const TableRow = React.memo(<T extends TableRecord>(props: TableRowProps<
           onSort={onSort}
         />
       ))}
-    </MuiTableRow>
+    </tr>
   )
 })
 

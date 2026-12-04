@@ -31,6 +31,7 @@ export type TextProps = {
   nowrap?: boolean
   style?: React.CSSProperties
   height?: string | number
+  onClick?: () => void
 }
 
 /**

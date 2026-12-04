@@ -1,6 +1,4 @@
 import React, { useMemo, useState } from 'react'
-import MuiTable from '@mui/material/Table'
-import MuiTableContainer from '@mui/material/TableContainer'
 
 // ---| core |---
 import { arr, cn, mix, obj } from 'tools'
@@ -189,7 +187,7 @@ export function Table<T extends TableRecord>(props: TableProps<T>) {
   // TODO: add payload to table to spread for all configs instead of functions wrappers
   return (
     <Block className={cn(css.Table, className)} style={{ width, height, minHeight }} {...otherProps}>
-      <Block className={css.TableHeader} v='x' justifies='space-between' aligns='center'>
+      <Block className={css.header} v='x' justifies='space-between' aligns='center'>
         <Block v='x' g='xs'>
           <Text v='h4'>{title}</Text>
 
@@ -205,18 +203,18 @@ export function Table<T extends TableRecord>(props: TableProps<T>) {
         <Actions g='xxs' size='xs' justifies='end'>{extra}</Actions>
       </Block>
 
-      <MuiTableContainer className={css.TableContainer} sx={{ height: '100%', width: '100%' }}>
-        <MuiTable stickyHeader aria-label='sticky table'>
+      <div className={css.container}>
+        <table aria-label='sticky table'>
           <TableHead columns={visibleColumns} onSort={setSortColumn} />
           <TableBody columns={visibleColumns} items={visibleItems} keygen={keygen} />
 
           {children}
-        </MuiTable>
+        </table>
 
         <Scroll key={visibleItems?.length} v='xy' top={33} thin>
           <Banner image='empty' loading={loading} visible={!visibleItems.length} absolute />
         </Scroll>
-      </MuiTableContainer>
+      </div>
     </Block>
   )
 }

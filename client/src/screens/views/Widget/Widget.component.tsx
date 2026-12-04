@@ -27,7 +27,7 @@ export const Widget = (props: WidgetProps) => {
   // TODO: if use self requests to prevent the same loadings how to manage create, read, update, delete
   // TODO: use context for widget, board, apps? each nested context mix store, state, options?
   // - request indicator[green/red/blue] [circle dot in the center of the top or left/right cirner]
-  // - on click show drower with requests statuses [vertical timeline https://mui.com/material-ui/react-timeline/]
+  // - on click show drawer with requests statuses [vertical timeline https://mui.com/material-ui/react-timeline/]
   // - on hover show last 3 request statuses
 
   // TODO: add svelte widgets: deploy [name, progress, info icon with tooltip, link], chat, charts, cold map, table, list, form, sound/video stream, реклама

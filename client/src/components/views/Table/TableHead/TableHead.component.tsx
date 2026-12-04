@@ -1,5 +1,4 @@
 import React from 'react'
-import MuiTableHead from '@mui/material/TableHead'
 
 // ---| core |---
 import { cn } from 'tools'
@@ -10,6 +9,7 @@ import { cn } from 'tools'
 import css from './TableHead.module.scss'
 import { TableColumn, TableRecord } from '../Table.types'
 import TableRow from '../TableRow'
+
 
 export type TableHeadProps<T extends TableRecord> = {
   columns?: TableColumn<T>[]
@@ -29,9 +29,9 @@ export function TableHead<T extends TableRecord>(props: TableHeadProps<T>) {
   }
 
   return (
-    <MuiTableHead className={cn(css.TableHead, className)} style={style} {...otherProps}>
+    <thead className={cn(css.TableHead, className)} style={style} {...otherProps}>
       <TableRow columns={columns} onSort={onSort} th />
-    </MuiTableHead>
+    </thead>
   )
 }
 

@@ -2,7 +2,7 @@
 
 ### Links
 - [Requirements and components](https://defective-origin.github.io/dashboard/storybook/)
-- [UI Framework](https://mui.com/material-ui/all-components/)
+- [UI Framework](https://uui.epam.com/documents?category=components&id=accordion&mode=doc&theme=loveship)
 - [Icons](https://fonts.google.com/icons?icon.query=dark+mode)
 - [Figma](https://www.figma.com/file/v8rxaTIDF3Y2XYPWhFb3zl/Dashboards?type=design&node-id=56-741&mode=design&t=l2I6c18GOkFlZEjf-0)
 
@@ -13,6 +13,7 @@
 - Implement design for `mobile`, `tablet`, `desktop` devices
 - Small parts of design like widgets should support `@container` css rule
 - Design should have `preview` mode with working actions
+- Stick to [UUI](https://uui.epam.com/) component styles but not install package
 
 
 #### Colors

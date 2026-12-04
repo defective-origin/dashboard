@@ -25,7 +25,7 @@ const COLUMNS = column.list<Item>(
     minWidth: 100,
     align: 'center',
     alignCell: 'left',
-    props: { v: 'caption', size: 'xxs', bold: true },
+    props: { v: 'span', size: 'xxs', bold: true },
     mapper: item => ({ content: item.name, ellipsis: true }),
   },
   column.text({

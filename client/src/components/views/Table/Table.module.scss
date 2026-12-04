@@ -1,11 +1,6 @@
 :root {
   --table-body-filter: drop-shadow(0px 0 2px #0000001A);
   --table-bg-color: var(--color-contrast-secondary);
-  --table-shadow: var(--box-shadow-xxs);
-
-  // primary should have alpha channel in order to table filter works on cell
-  --table-primary-bg-color--hover: #F1F1F11F;
-  --table-secondary-bg-color--hover: #FAFAFA;
 }
 
 .Table {
@@ -17,14 +12,26 @@
   min-height: 0;
 }
 
-.TableContainer {
-  background: var(--table-bg-color);
-  box-shadow: var(--table-shadow);
-  border-radius: var(--radius-xxs);
-  flex-grow: 1;
+table {
+  display: table;
+  width: 100%;
+
+  // border-collapse: collapse;
+  border-spacing: 0;
+  border-collapse: separate;
 }
 
-.TableHeader {
+.container {
+  height: 100%;
+  width: 100%;
+  background: var(--table-bg-color);
+  box-shadow: var(--box-shadow-xxs);
+  border-radius: var(--radius-xxs);
+  flex-grow: 1;
+  box-sizing: border-box;
+}
+
+.header {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: 1fr auto 1fr;

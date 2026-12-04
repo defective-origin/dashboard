@@ -1,5 +1,4 @@
 import React from 'react'
-import MuiTableBody from '@mui/material/TableBody'
 
 // ---| core |---
 import { cn } from 'tools'
@@ -10,6 +9,7 @@ import { cn } from 'tools'
 import css from './TableBody.module.scss'
 import { TableColumn, TableKeygen, TableRecord } from '../Table.types'
 import TableRow from '../TableRow'
+
 
 const DEFAULT_KEYGEN: TableKeygen<TableRecord> = (item, index) => (item?.id ?? item?.key ?? index) as number
 
@@ -29,11 +29,11 @@ export function TableBody<T extends TableRecord>(props: TableBodyProps<T>) {
   const { items, columns, keygen = DEFAULT_KEYGEN, className, ...otherProps } = props
 
   return (
-    <MuiTableBody className={cn(css.TableBody, className)} {...otherProps}>
+    <tbody className={cn(css.TableBody, className)} {...otherProps}>
       {items?.map((item, idx) =>
         <TableRow key={keygen(item, idx)} id={keygen(item, idx)} columns={columns} item={item} />,
       )}
-    </MuiTableBody>
+    </tbody>
   )
 }
 

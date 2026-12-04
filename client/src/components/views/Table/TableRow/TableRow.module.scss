@@ -1,13 +1,24 @@
+:root {
+  // primary should have alpha channel in order to table filter(borders in sticky cells) works
+  --table-row-primary-bg-color--hover: color-mix(in srgb, var(--color-contrast-primary), transparent 40%);
+  --table-row-secondary-bg-color--hover: var(--color-contrast-primary);
+}
+
 .TableRow {
+  color: inherit;
+  display: table-row;
+  vertical-align: middle;
+  outline: 0;
+
   &:has(th) {
     filter: var(--table-body-filter);
   }
-}
 
-.Hover:hover > * {
-  background-color: var(--table-primary-bg-color--hover);
+  &:has(td):hover > * {
+    background-color: var(--table-row-primary-bg-color--hover);
 
-  &[class*='Fixed'] {
-    background-color: var(--table-secondary-bg-color--hover);
+    &[data-fixed='true'] {
+      background-color: var(--table-row-secondary-bg-color--hover);
+    }
   }
 }
