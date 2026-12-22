@@ -55,8 +55,7 @@ export default defineConfig([
         }, {
           message: 'Use component overrides from "components" instead as ---| components |--- import..',
           group: [
-            '@emotion/react',
-            '@emotion/styled',
+            '@emotion/css',
             '@mui/material',
             'react-helmet-async',
           ],

@@ -167,8 +167,8 @@ export function FeaturePage<T extends Feature>(props: FeaturePageProps<T>) {
         </Block>
       </Page.RightAside>
 
-      <ReviewsModal />
-      <ConfirmModal />
+      <ReviewsModal name='feature-review' />
+      <ConfirmModal name='confirm' />
     </Page>
   )
 }

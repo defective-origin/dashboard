@@ -7,12 +7,12 @@ import { t } from 'locale'
 // ---| screens |---
 import Reviews, { ReviewItem } from 'screens/views/Reviews'
 // ---| components |---
-import Modal, { ModalDetails, ModalProps, useModal } from 'components/popups/Modal'
+import Modal, { WithModalDetails, ModalProps, useModal, withModal } from 'components/popups/Modal'
 
 // ---| self |---
 import css from './ReviewsModal.module.scss'
 
-export type ReviewsModalDetails = ModalDetails & {
+export type ReviewsModalDetails = WithModalDetails & {
   options: ReviewItem[]
 }
 
@@ -23,24 +23,22 @@ export type ReviewsModalProps = ModalProps
  * @example
  * <ReviewsModal />
  */
-export function ReviewsModal(props: ReviewsModalProps) {
-  const { name = 'feature-review', children, className, ...otherProps } = props
-  const modal = useModal<ReviewsModalDetails>(name)
+export const ReviewsModal = withModal((props: ReviewsModalProps) => {
+  const { children, className, ...otherProps } = props
+  const modal = useModal<ReviewsModalDetails>()
 
   return (
     <Modal
       className={cn(css.ReviewsModal, className)}
       title={t('LABEL.REVIEWS')}
-      name={name}
-      open={modal.open}
-      onClose={modal.onClose}
+      onClose={modal.close}
       {...otherProps}
     >
       <Reviews items={modal?.options} />
       {children}
     </Modal>
   )
-}
+})
 
 ReviewsModal.displayName = 'ReviewsModal'
 

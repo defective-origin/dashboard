@@ -10,9 +10,9 @@ import { cn, react } from 'tools'
 // ---| self |---
 import css from './Portal.module.scss'
 
-export type PortalName = 'page-name' | 'page-extra' | 'page-nav'
+export type PortalName = 'page-name' | 'page-extra' | 'page-nav' | (string & {})
 
-export const initPortalKey = (name: PortalName) => `portal-${name}`
+export const initPortalKey = (name: PortalName) => `portal:${name}`
 
 export type PortalProps = {
   name: PortalName

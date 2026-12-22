@@ -8,12 +8,12 @@ import { t } from 'locale'
 // ---| components |---
 import Text from 'components/views/Text'
 import Button from 'components/actions/Button'
-import Modal, { ModalDetails, ModalProps, useModal } from 'components/popups/Modal'
+import Modal, { WithModalDetails, ModalProps, useModal, withModal } from 'components/popups/Modal'
 
 // ---| self |---
 import css from './ConfirmModal.module.scss'
 
-export type ConfirmModalDetails = ModalDetails & {
+export type ConfirmModalDetails = WithModalDetails & {
   content?: React.ReactNode
   onSuccess?: () => void
 }
@@ -25,30 +25,28 @@ export type ConfirmModalProps = ModalProps
  * @example
  * <ConfirmModal />
  */
-export function ConfirmModal(props: ConfirmModalProps) {
-  const { name = 'confirm', className, ...otherProps } = props
-  const modal = useModal<ConfirmModalDetails>(name)
+export const ConfirmModal = withModal((props: ConfirmModalProps) => {
+  const { className, ...otherProps } = props
+  const modal = useModal<ConfirmModalDetails>()
 
   return (
     <Modal
       className={cn(css.ConfirmModal, className)}
-      name={name}
       title={t('ACTION.CONFIRM_OPERATION')}
       actions={[
         <Button content='Confirm' start='check' color='success' onClick={() => {
           modal.onSuccess?.()
-          modal.onClose?.()
+          modal.close()
         }} />,
-        <Button content={t('ACTION.CANCEL')} start='close' color='error' onClick={modal.onClose} />,
+        <Button content={t('ACTION.CANCEL')} start='close' color='error' onClick={modal.close} />,
       ]}
-      open={modal.open}
-      onClose={modal.onClose}
+      onClose={modal.close}
       {...otherProps}
     >
       <Text content={modal.content} />
     </Modal>
   )
-}
+})
 
 ConfirmModal.displayName = 'ConfirmModal'
 

@@ -1,10 +1,10 @@
 import { Meta, StoryObj, field, params } from 'storybook'
 import Button from 'components/actions/Button'
 import Modal, { ModalProps } from './Modal.component'
-import useModal, { modal } from './Modal.hooks'
+import { modal, withModal } from './Modal.hoc'
+import { useModal } from './Modal.context'
 
 const VARIANTS: ModalProps['position'][] = ['center', 'right']
-const NAMES: ModalProps['name'][] = ['confirm']
 
 const meta: Meta<typeof Modal> = {
   title: 'Components/Popups/Modal',
@@ -15,7 +15,6 @@ const meta: Meta<typeof Modal> = {
     title: field.reactNode(),
     children: field.reactNode(),
     position: field.variants(VARIANTS, 'ModalVariant'),
-    name: field.variants(NAMES, 'ModalName'),
   },
 }
 
@@ -28,15 +27,14 @@ export const Demo: Story = {
   args: {
     position: 'center',
     title: 'Title',
-    name: 'confirm',
     actions: [
       <Button content='Confirm' color='success' />,
       <Button content='cancel' start='close' color='error' />,
     ],
   },
   render: props => {
-    const ConfirmModal = () => {
-      const modal = useModal('confirm')
+    const ConfirmModal = withModal(() => {
+      const modal = useModal<{ onSuccess?: () => void }>()
 
       return (
         <Modal
@@ -44,22 +42,21 @@ export const Demo: Story = {
           actions={[
             <Button content='Confirm' color='success' onClick={() => {
               modal.onSuccess?.()
-              modal.onClose?.()
+              modal.close()
             }} />,
-            <Button content='cancel' start='close' color='error' onClick={modal.onClose} />,
+            <Button content='cancel' start='close' color='error' onClick={modal.close} />,
           ]}
-          open={modal.open}
-          onClose={modal.onClose}
+          onClose={modal.close}
           {...props}
         >
           <div style={{ height: 2000 }} />
         </Modal>
       )
-    }
+    })
 
     return (
       <div>
-        <ConfirmModal />
+        <ConfirmModal name='confirm' />
 
         <Modal.Container />
 

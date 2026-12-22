@@ -3,7 +3,7 @@ import { react } from 'tools'
 import useFunc from '../../states/UseFunc'
 
 export type EventKey = string | (string | number | undefined | null)[]
-export const initEventName = (keys: EventKey) => Array.isArray(keys) ? keys.join(':') : keys
+export const initEventName = (keys: EventKey) => Array.isArray(keys) ? keys.filter(Boolean).join(':') : keys
 
 export type ExtendedEventMap = HTMLElementEventMap & {
   [customEventName: string & {}]: CustomEvent<any>

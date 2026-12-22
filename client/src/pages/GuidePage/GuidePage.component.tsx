@@ -88,7 +88,7 @@ export function GuidePage(props: GuidePageProps) {
         {current?.content}
         {children}
 
-        <ConfirmModal />
+        <ConfirmModal name='confirm' />
       </Page.Content>
 
       <Page.RightAside className={css.Aside} width={400} p='xs'>

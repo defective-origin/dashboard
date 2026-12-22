@@ -1,13 +1,10 @@
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react'
-import { StyledEngineProvider, ThemeProvider as MuiThemeProvider, createTheme } from '@mui/material'
 
 // ---| core |---
 import { Breakpoint, useBreakpoint, useMode } from 'hooks'
 
 import './theme.scss'
 
-
-const THEME = createTheme({ cssVariables: true })
 export class MediaBreakpoint implements Breakpoint {
   constructor(
     public names: string[],
@@ -97,16 +94,10 @@ export function ThemeProvider(props: ThemeProviderProps) {
     [current, is, toggle],
   )
 
-  // injectFirst allows override Material UI's styles.
-  // https://bareynol.github.io/mui-theme-creator/
   return (
-    <StyledEngineProvider injectFirst>
-      <MuiThemeProvider theme={THEME}>
-        <ThemeContext value={value}>
-          { props.children }
-        </ThemeContext>
-      </MuiThemeProvider>
-    </StyledEngineProvider>
+    <ThemeContext value={value}>
+      { props.children }
+    </ThemeContext>
   )
 }
 
